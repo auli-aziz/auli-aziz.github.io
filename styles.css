@@ -17,6 +17,7 @@
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
   --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --blue-tint: #1e40af;
 }
 
 body.dark-theme {
@@ -34,6 +35,7 @@ body.dark-theme {
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  --blue-tint: #60a5fa;
 }
 
 *, *::before, *::after {
@@ -90,7 +92,7 @@ a:link, a:visited {
 }
 
 .nav-item:hover {
-  color: var(--text-heading);
+  color: var(--blue-tint);
   background-color: rgba(0, 0, 0, 0.05);
 }
 
@@ -101,10 +103,11 @@ body.dark-theme .nav-item:hover {
 .nav-icon {
   width: 24px;
   height: 24px;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .nav-item:hover .nav-icon {
+  color: var(--blue-tint);
   transform: scale(1.08);
 }
 
@@ -112,7 +115,7 @@ body.dark-theme .nav-item:hover {
 .nav-item .tooltip {
   position: absolute;
   left: 64px;
-  background-color: #18181b;
+  background-color: var(--blue-tint);
   color: #ffffff;
   padding: 6px 10px;
   border-radius: 6px;
@@ -129,8 +132,8 @@ body.dark-theme .nav-item:hover {
 }
 
 body.dark-theme .nav-item .tooltip {
-  background-color: #27272a;
-  color: #ffffff;
+  background-color: var(--blue-tint);
+  color: #09090b;
 }
 
 /* Tooltip arrow */
@@ -142,11 +145,11 @@ body.dark-theme .nav-item .tooltip {
   transform: translateY(-50%) rotate(45deg);
   width: 6px;
   height: 6px;
-  background-color: #18181b;
+  background-color: var(--blue-tint);
 }
 
 body.dark-theme .nav-item .tooltip::before {
-  background-color: #27272a;
+  background-color: var(--blue-tint);
 }
 
 .nav-item:hover .tooltip {
@@ -185,12 +188,16 @@ section {
 .hero {
   text-align: center;
   width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  padding-top: 50px;
-  padding-bottom: 50px;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--border-color);
+  box-sizing: border-box;
 }
 
 .hero p {
@@ -227,9 +234,9 @@ section {
   padding: 10px 24px;
   font-size: 14px;
   font-weight: 600;
-  background-color: var(--accent);
-  color: var(--accent-text);
-  border: 1px solid var(--accent);
+  background-color: var(--blue-tint);
+  color: #ffffff;
+  border: 1px solid var(--blue-tint);
   transition: all 0.2s ease;
   box-shadow: var(--shadow-sm);
 }
@@ -250,6 +257,10 @@ h2 {
   font-size: 26px;
   font-weight: 700;
   margin-bottom: 16px;
+}
+
+.blue-tint {
+  color: var(--blue-tint);
 }
 
 h3 {
@@ -276,8 +287,8 @@ h3 {
 }
 
 .about-picture {
-  width: 240px;
-  height: 240px;
+  width: 280px;
+  height: 190px;
   border-radius: var(--default-radius);
   border: 1px solid var(--border-color);
   object-fit: cover;
@@ -306,13 +317,14 @@ h3 {
   height: 28px;
   width: 28px;
   object-fit: contain;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
   opacity: 0.85;
 }
 
-.insta:hover, .linkedin:hover, .github:hover {
+.contact img:hover {
   transform: scale(1.15);
   opacity: 1;
+  filter: invert(18%) sepia(90%) saturate(3500%) hue-rotate(225deg) brightness(85%) contrast(105%);
 }
 
 body.dark-theme .contact img {
@@ -322,6 +334,7 @@ body.dark-theme .contact img {
 
 body.dark-theme .contact img:hover {
   opacity: 1;
+  filter: invert(56%) sepia(85%) saturate(2000%) hue-rotate(190deg) brightness(105%) contrast(105%);
 }
 
 /* ── Timeline (Work Experience) ── */
@@ -363,11 +376,12 @@ body.dark-theme .contact img:hover {
   background: var(--bg-main);
   border: 2px solid var(--text-heading);
   z-index: 1;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .timeline-item:hover .timeline-dot {
-  background: var(--text-heading);
+  border-color: var(--blue-tint);
+  background: var(--blue-tint);
   transform: scale(1.2);
 }
 
@@ -381,6 +395,12 @@ body.dark-theme .contact img:hover {
   padding: 3px 10px;
   border-radius: 20px;
   margin-bottom: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.timeline-item:hover .timeline-date {
+  background-color: var(--blue-tint);
+  color: #ffffff;
 }
 
 .timeline-content {
@@ -400,6 +420,11 @@ body.dark-theme .contact img:hover {
   font-weight: 700;
   color: var(--text-heading);
   margin-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.timeline-item:hover .timeline-content h4 {
+  color: var(--blue-tint);
 }
 
 .timeline-company {
@@ -443,12 +468,13 @@ body.dark-theme .contact img:hover {
 }
 
 .timeline-toggle-btn:hover {
-  background-color: rgba(0, 0, 0, 0.04);
-  border-color: var(--border-hover);
+  border-color: var(--blue-tint);
+  color: var(--blue-tint);
 }
 
 body.dark-theme .timeline-toggle-btn:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--blue-tint);
+  color: var(--blue-tint);
 }
 
 /* ── Skills Section ── */
@@ -503,11 +529,13 @@ body.dark-theme .timeline-toggle-btn:hover {
   font-size: 14px;
   font-weight: 500;
   color: var(--text-main);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
 .skill-pane div:hover {
-  border-color: var(--border-hover);
+  border-color: var(--blue-tint);
+  color: var(--blue-tint);
   transform: translateY(-1px);
 }
 
@@ -532,7 +560,7 @@ body.dark-theme .timeline-toggle-btn:hover {
 }
 
 .project-pane > div:hover {
-  border-color: var(--border-hover);
+  border-color: var(--blue-tint);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -542,6 +570,11 @@ body.dark-theme .timeline-toggle-btn:hover {
   font-size: 16px;
   font-weight: 700;
   color: var(--text-heading);
+  transition: color 0.2s ease;
+}
+
+.project-pane > div:hover h4 {
+  color: var(--blue-tint);
 }
 
 .project-pane > div > p:first-of-type {
@@ -578,6 +611,13 @@ body.dark-theme .timeline-toggle-btn:hover {
   color: var(--text-main);
   border: 1px solid var(--border-color);
   white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-tags span:hover {
+  border-color: var(--blue-tint);
+  color: var(--blue-tint);
 }
 
 body.dark-theme .project-tags span {
@@ -605,6 +645,10 @@ form {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+}
+
+.send-btn {
+  background: var(--blue-tint)
 }
 
 form textarea {
@@ -741,11 +785,25 @@ body.dark-theme .form-status.error {
   color: var(--text-muted);
   font-size: 13px;
   text-align: center;
-  gap: 6px;
+  border-top: 1px solid var(--border-color);
   margin-top: auto;
 }
 
 /* ── Blogs Pages Styling ── */
+.blog-header {
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--border-color);
+  box-sizing: border-box;
+}
+
 .blogs-container {
   display: flex;
   flex-direction: column;
@@ -771,6 +829,12 @@ body.dark-theme .form-status.error {
   font-weight: 700;
   margin-bottom: 8px;
   color: var(--text-heading);
+  transition: color 0.2s ease;
+}
+
+.blog-post:hover h3,
+a.read-more:hover .blog-post h3 {
+  color: var(--blue-tint);
 }
 
 .blog-post .blog-meta {
@@ -809,11 +873,11 @@ body.dark-theme .form-status.error {
   font-weight: 600;
   font-size: 14px;
   margin-bottom: 20px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
 }
 
 .back-link:hover {
-  opacity: 0.8;
+  color: var(--blue-tint);
   transform: translateX(-4px);
 }
 
@@ -912,7 +976,7 @@ body.dark-theme .form-status.error {
   width: 90%;
   max-width: 400px;
   border-radius: 16px;
-  padding: 28px 24px 24px;
+  padding: 24px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-lg);
   transform: scale(0.94);
@@ -980,11 +1044,12 @@ body.dark-theme .modal-close:hover {
   text-decoration: none;
   font-weight: 500;
   font-size: 15px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
 .modal-link-item:hover {
-  border-color: var(--border-hover);
+  border-color: var(--blue-tint);
+  color: var(--blue-tint);
   transform: translateX(3px);
 }
 
@@ -992,11 +1057,20 @@ body.dark-theme .modal-close:hover {
   width: 22px;
   height: 22px;
   object-fit: contain;
+  transition: filter 0.2s ease;
+}
+
+.modal-link-item:hover .modal-link-icon {
+  filter: invert(18%) sepia(90%) saturate(3500%) hue-rotate(225deg) brightness(85%) contrast(105%);
 }
 
 body.dark-theme .modal-link-icon {
   filter: invert(1);
   opacity: 0.9;
+}
+
+body.dark-theme .modal-link-item:hover .modal-link-icon {
+  filter: invert(56%) sepia(85%) saturate(2000%) hue-rotate(190deg) brightness(105%) contrast(105%);
 }
 
 .external-icon {
@@ -1006,7 +1080,7 @@ body.dark-theme .modal-link-icon {
 }
 
 .modal-link-item:hover .external-icon {
-  color: var(--text-heading);
+  color: var(--blue-tint);
 }
 
 /* Image Preview Modal */
@@ -1088,8 +1162,9 @@ body.dark-theme .modal-link-icon {
   }
 
   .hero {
-    padding-top: 30px;
-    padding-bottom: 30px;
+    min-height: calc(100vh - 60px);
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 
   .me {
@@ -1101,6 +1176,11 @@ body.dark-theme .modal-link-icon {
     font-size: 24px;
     flex-wrap: wrap;
     text-align: center;
+  }
+
+  .introduction {
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .about-container {
