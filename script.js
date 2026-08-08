@@ -374,3 +374,72 @@ document.addEventListener('keydown', (e) => {
     }
   }
 });
+
+// Hero Background Cursor Follow Animation
+const heroSection = document.querySelector('.hero');
+if (heroSection) {
+  let glowEl = heroSection.querySelector('.hero-bg-glow');
+  if (!glowEl) {
+    glowEl = document.createElement('div');
+    glowEl.className = 'hero-bg-glow';
+    glowEl.setAttribute('aria-hidden', 'true');
+    heroSection.insertBefore(glowEl, heroSection.firstChild);
+  }
+
+  let targetX = heroSection.clientWidth / 2;
+  let targetY = heroSection.clientHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+  let isAnimating = false;
+
+  // Set default initial center position
+  heroSection.style.setProperty('--mouse-x', `${currentX}px`);
+  heroSection.style.setProperty('--mouse-y', `${currentY}px`);
+
+  function animateGlow() {
+    // Smooth lerp (0.15 for responsive silky feel)
+    currentX += (targetX - currentX) * 0.15;
+    currentY += (targetY - currentY) * 0.15;
+
+    heroSection.style.setProperty('--mouse-x', `${currentX.toFixed(1)}px`);
+    heroSection.style.setProperty('--mouse-y', `${currentY.toFixed(1)}px`);
+
+    if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+      requestAnimationFrame(animateGlow);
+    } else {
+      isAnimating = false;
+    }
+  }
+
+  function handlePointerMove(e) {
+    heroSection.classList.add('hero-hovered');
+    const rect = heroSection.getBoundingClientRect();
+    targetX = e.clientX - rect.left;
+    targetY = e.clientY - rect.top;
+
+    if (!isAnimating) {
+      isAnimating = true;
+      requestAnimationFrame(animateGlow);
+    }
+  }
+
+  function handlePointerLeave(e) {
+    const rect = heroSection.getBoundingClientRect();
+    if (
+      !e.relatedTarget ||
+      e.clientX <= rect.left ||
+      e.clientX >= rect.right ||
+      e.clientY <= rect.top ||
+      e.clientY >= rect.bottom
+    ) {
+      heroSection.classList.remove('hero-hovered');
+    }
+  }
+
+  heroSection.addEventListener('pointermove', handlePointerMove);
+  heroSection.addEventListener('mousemove', handlePointerMove);
+  heroSection.addEventListener('pointerenter', handlePointerMove);
+  heroSection.addEventListener('mouseenter', handlePointerMove);
+  heroSection.addEventListener('pointerleave', handlePointerLeave);
+  heroSection.addEventListener('mouseleave', handlePointerLeave);
+}
