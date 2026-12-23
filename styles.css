@@ -400,7 +400,7 @@ body.dark-theme .contact img:hover {
   padding-left: 32px;
 }
 
-/* Solid vertical indicator line (STRICTLY NO GRADIENTS) */
+/* Vertical indicator line fading out at the lower end */
 .timeline::before {
   content: "";
   position: absolute;
@@ -408,7 +408,7 @@ body.dark-theme .contact img:hover {
   top: 0;
   bottom: 0;
   width: 2px;
-  background-color: var(--border-color);
+  background: linear-gradient(to bottom, var(--border-color) 0%, var(--border-color) 75%, transparent 100%);
   border-radius: 1px;
 }
 
@@ -607,7 +607,8 @@ body.dark-theme .timeline-toggle-btn:hover {
   border: 1px solid var(--border-color);
   background-color: var(--bg-card);
   border-radius: var(--default-radius);
-  padding: 18px;
+  padding: 0 18px 18px;
+  overflow: hidden;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -655,7 +656,8 @@ body.dark-theme .timeline-toggle-btn:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-top: auto;
+  margin-bottom: 0;
 }
 
 .project-tags span {
@@ -681,12 +683,16 @@ body.dark-theme .project-tags span {
 }
 
 .project-img {
-  width: 100%;
+  display: block;
+  width: calc(100% + 36px);
+  max-width: none;
+  margin: 0 -18px 16px -18px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: calc(var(--default-radius) - 2px);
-  border: 1px solid var(--border-color);
-  margin-top: auto;
+  border-radius: calc(var(--default-radius) - 1px) calc(var(--default-radius) - 1px) 0 0;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
   cursor: zoom-in;
   transition: opacity 0.2s ease;
 }
